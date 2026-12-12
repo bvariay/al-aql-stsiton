@@ -1,4 +1,6 @@
+import java.io.File
 import java.security.SecureRandom
+import java.time.ZonedDateTime
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 
@@ -44,9 +46,9 @@ val trialMonths: Long = System.getenv("TRIAL_MONTHS")?.toLongOrNull()
   ?: 2L
 val trialExpiresAt: Long =
   if (trialMonths <= 0L) 0L
-  else java.time.ZonedDateTime.now().plusMonths(trialMonths).toInstant().toEpochMilli()
+  else ZonedDateTime.now().plusMonths(trialMonths).toInstant().toEpochMilli()
 
-val releaseKeystoreFile: java.io.File? = System.getenv("KEYSTORE_PATH")
+val releaseKeystoreFile: File? = System.getenv("KEYSTORE_PATH")
   ?.takeIf { it.isNotBlank() }
   ?.let { file(it) }
   ?.takeIf { it.exists() }
