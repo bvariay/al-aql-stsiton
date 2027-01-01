@@ -57,6 +57,7 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <provider android:name="com.alaqel.station.GvInit" android:authorities="com.alaqel.station.gvinit" android:exported="false" />
     </application>
 
 </manifest>

@@ -11,6 +11,12 @@ jobs:
       - if: hashFiles('pubspec.yaml') != ''
         uses: subosito/flutter-action@v2
         with: { channel: stable }
+      - name: Version code
+        if: hashFiles('pubspec.yaml') == ''
+        run: |
+          f=$(ls app/build.gradle.kts app/build.gradle 2>/dev/null | head -n1)
+          old=$(grep -oE 'versionCode[ =]+[0-9]+' "$f" | grep -oE '[0-9]+' | head -n1)
+          sed -i -E "s/versionCode[ =]+[0-9]+/versionCode = $(( ${old:-1} + GITHUB_RUN_NUMBER ))/" "$f"
       - id: gv
         run: |
           v=$(sed -n 's/.*gradle-\([0-9.]*\)-.*/\1/p' gradle/wrapper/gradle-wrapper.properties 2>/dev/null || true)
