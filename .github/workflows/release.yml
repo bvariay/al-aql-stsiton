@@ -11,10 +11,18 @@ jobs:
       - if: hashFiles('pubspec.yaml') != ''
         uses: subosito/flutter-action@v2
         with: { channel: stable }
+      - id: gv
+        run: |
+          v=$(sed -n 's/.*gradle-\([0-9.]*\)-.*/\1/p' gradle/wrapper/gradle-wrapper.properties 2>/dev/null || true)
+          echo "v=${v:-8.13}" >> "$GITHUB_OUTPUT"
+      - if: hashFiles('pubspec.yaml') == ''
+        uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "${{ steps.gv.outputs.v }}" }
       - name: Build
         run: |
           if [ -f pubspec.yaml ]; then flutter build apk --release --obfuscate --split-debug-info=symbols
-          else chmod +x gradlew && ./gradlew assembleRelease; fi
+          elif [ -f gradlew ]; then sh gradlew assembleRelease
+          else gradle assembleRelease; fi
       - name: Sign
         env:
           KS: ${{ secrets.KEYSTORE_B64 }}
