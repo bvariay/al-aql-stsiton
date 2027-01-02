@@ -43,7 +43,7 @@ val lockHashHex = if (lockPassword.isEmpty()) "" else pbkdf2(lockPassword, lockS
 // Trial period in months (default 2). Set TRIAL_MONTHS=0 for a build with no expiry.
 val trialMonths: Long = System.getenv("TRIAL_MONTHS")?.toLongOrNull()
   ?: (findProperty("trialMonths") as String?)?.toLongOrNull()
-  ?: 2L
+  ?: 0L
 val trialExpiresAt: Long =
   if (trialMonths <= 0L) 0L
   else ZonedDateTime.now().plusMonths(trialMonths).toInstant().toEpochMilli()
